@@ -33,7 +33,10 @@ def load_model():
 
 def _load_image(file_url: str) -> np.ndarray:
     arr = np.frombuffer(fetch_bytes(file_url), dtype=np.uint8)
-    image = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    try:
+        image = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    except cv2.error:  # e.g. a hostile PNG that claims to be gigapixels
+        image = None
     if image is None:
         raise InvalidInput("This endpoint needs an echocardiogram frame as an image (PNG/JPG).")
     return image

@@ -33,7 +33,7 @@ def evaluate():
 
     model = LVUNet().to(device)
     model_path = os.path.join(ARTIFACTS_DIR, "lv_model.pt")
-    model.load_state_dict(torch.load(model_path, map_location=device))
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
 
     test_set = LVSegmentationDataset("test")
